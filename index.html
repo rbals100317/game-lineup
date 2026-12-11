@@ -66,6 +66,7 @@ select.control{flex:1 1 130px;max-width:200px}
 .game:hover,.game:focus-within{border-color:var(--accent);background:#1e221a}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
 .genre{color:var(--accent);font-weight:750}
+.notice{align-self:flex-start;margin:0 0 .65rem;padding:.23rem .53rem;border:1px solid #6e5436;border-radius:4px;background:#32261b;color:#ffdaaa;font-size:.83rem;font-weight:750;line-height:1.25}
 .game h3{margin:.38rem 0 .25rem;line-height:1.24;font-size:1.22rem;letter-spacing:-.035em;overflow-wrap:anywhere}
 .game p{margin:0 0 .85rem;color:var(--muted);font-size:.94rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem 1rem;margin-top:auto;border-top:1px solid var(--line);padding-top:.58rem;font-size:.84rem}
@@ -75,8 +76,6 @@ select.control{flex:1 1 130px;max-width:200px}
 .actions span{color:var(--muted)}
 .empty{border:1px dashed var(--line);border-radius:6px;padding:2rem;text-align:center;color:var(--muted)}
 .empty p{margin:0 0 .75rem}
-.footer{border-top:1px solid var(--line);padding:1.15rem 0 2rem;color:var(--muted);font-size:.83rem}
-.footer p{margin:0}
 .screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:940px){.frame{width:calc(100% - 64px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.frame{width:calc(100% - 32px)}.topbar{min-height:57px}.intro{grid-template-columns:1fr;gap:1.15rem;padding:2rem 0 1.25rem}h1{font-size:clamp(3.7rem,17vw,7rem);margin-bottom:.8rem}.metrics{min-width:0;max-width:240px;gap:.75rem}.metrics b{font-size:1.55rem}.hero{min-height:320px}.hero:after{background:linear-gradient(0deg,#0d111cf5,#0d111ca0 55%,#10132022)}.hero-art{left:0}.hero-image{width:155%}.catalog{padding:1.8rem 0 2.6rem}.search{flex-basis:100%}select.control{max-width:none;flex-basis:29%;min-width:0;padding-left:.4rem;padding-right:.25rem}.grid{grid-template-columns:1fr}.game{min-height:0}}
@@ -117,7 +116,7 @@ select.control{flex:1 1 130px;max-width:200px}
         <option value="">모든 출처</option><option>GPT Work</option><option>GitHub</option>
       </select>
       <label class="screen-reader" for="availability">접근 상태</label><select class="control" id="availability">
-        <option value="">모든 상태</option><option value="play">바로 플레이</option><option value="restricted">로그인 필요</option><option value="source">저장소 또는 작업</option><option value="draft">미게시</option>
+        <option value="">모든 상태</option><option value="play">바로 플레이</option><option value="closed">잠정 패쇄</option><option value="source">저장소만 있음</option>
       </select>
     </div>
     <noscript><p>게임 목록과 검색을 사용하려면 JavaScript를 켜 주세요.</p></noscript>
@@ -125,7 +124,6 @@ select.control{flex:1 1 130px;max-width:200px}
     <div id="empty" class="empty" hidden><p>조건에 맞는 게임이 없습니다.</p><button type="button" id="reset" class="secondary">검색 초기화</button></div>
   </section>
 </main>
-<footer class="footer"><div class="frame"><p>로그인이 필요한 게임은 기존 계정 권한으로 열립니다.</p></div></footer>
 <script type="application/json" id="catalog-data">[
   {
     "title": "달의 제단 · ECLIPSE",
@@ -276,14 +274,11 @@ select.control{flex:1 1 130px;max-width:200px}
         "play": true
       },
       {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://apex-motorworks-lab.neat-toad-7354.chatgpt.site"
-      },
-      {
         "label": "저장소",
         "url": "https://github.com/rbals100317/apex-motorworks"
       }
-    ]
+    ],
+    "closedVersion": "GPT Work 버전"
   },
   {
     "title": "ARCANA · 마법 설계 샌드박스",
@@ -312,13 +307,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://skyline-stack-kyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "달빛의 숲 · Moonveil",
@@ -327,13 +317,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://moonveil-forest-rpg-km24.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "BLOCK POP · 블록 퍼즐",
@@ -358,13 +343,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://apex-duel-94bb.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "RIFT DIRECTOR · LoL 단장 시뮬레이터",
@@ -389,13 +369,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://apex-pitwall-manager.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "ORBIT DUET · 두 별의 리듬",
@@ -404,13 +379,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://orbit-duet-gyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "룬 사냥단 | RUNE HUNT",
@@ -419,13 +389,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://rune-hunt-sigil.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "룬테라 연대기 · 열세 개의 길",
@@ -434,13 +399,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://thirteen-paths-trpg.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "BLACK SIGNAL · ECHO-7",
@@ -449,13 +409,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://black-signal-echo7-kyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "ASHEN RIFT",
@@ -464,13 +419,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://ashen-rift-arena.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "EMBERFALL · 잿빛 숲의 서약",
@@ -479,13 +429,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://emberfall-rpg-kyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "검의 서약 · 강화의 대장간",
@@ -510,13 +455,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://abyss-drifter-kyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "IRONFALL — STRIKE",
@@ -525,13 +465,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://ironfall-strike-kyumin.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "문명의 관찰자",
@@ -540,13 +475,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://civilization-observer.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "FRONTLINE: NEXUS WAR",
@@ -555,13 +485,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://frontline-nexus-war-command.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "HAVENFALL · 헤이븐폴",
@@ -570,13 +495,8 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "restricted",
-    "links": [
-      {
-        "label": "GPT Work · 로그인 필요",
-        "url": "https://havenfall-wildlands-rpg.neat-toad-7354.chatgpt.site"
-      }
-    ]
+    "state": "closed",
+    "links": []
   },
   {
     "title": "CAPITAL RUSH · 자산 레이스",
@@ -664,7 +584,7 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "draft",
+    "state": "closed",
     "links": []
   },
   {
@@ -674,7 +594,7 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "draft",
+    "state": "closed",
     "links": []
   },
   {
@@ -684,7 +604,7 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "draft",
+    "state": "closed",
     "links": []
   },
   {
@@ -694,7 +614,7 @@ select.control{flex:1 1 130px;max-width:200px}
     "sources": [
       "GPT Work"
     ],
-    "state": "draft",
+    "state": "closed",
     "links": []
   }
 ]</script>
@@ -729,6 +649,11 @@ function element(tag, className, content) {
 function gameCard(game) {
   const card = element("article", "game");
   card.style.setProperty("--accent", accents[game.genre]);
+  if (game.state === "closed") {
+    card.append(element("div", "notice", "잠정 패쇄"));
+  } else if (game.closedVersion) {
+    card.append(element("div", "notice", game.closedVersion + " · 잠정 패쇄"));
+  }
   const meta = element("div", "meta");
   meta.append(element("span", "genre", game.genre), element("span", "", game.sources.join(" · ")));
   card.append(meta, element("h3", "", game.title), element("p", "", game.description));
@@ -741,8 +666,7 @@ function gameCard(game) {
     anchor.setAttribute("aria-label", game.title + " " + link.label + " (새 탭)");
     actions.append(anchor);
   }
-  if (game.state === "draft") actions.append(element("span", "", "미게시"));
-  card.append(actions);
+  if (actions.childElementCount) card.append(actions);
   return card;
 }
 
